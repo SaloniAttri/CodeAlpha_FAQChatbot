@@ -1,6 +1,8 @@
 from nltk.stem import PorterStemmer
 from nltk.tokenize import wordpunct_tokenize
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
 FAQS = {
     "What are the library timings?": "The library is open from 9 AM to 5 PM.",
