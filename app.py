@@ -1,3 +1,4 @@
+import streamlit as st
 from nltk.stem import PorterStemmer
 from nltk.tokenize import wordpunct_tokenize
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
@@ -34,3 +35,16 @@ def get_answer(text):
     if scores[best] < 0.3:
         return "Sorry, I don't know that."
     return FAQS[questions[best]]
+
+st.title("Library FAQ Chatbot")
+
+if "chat" not in st.session_state:
+    st.session_state.chat = []
+
+user_input = st.chat_input("Ask your question")
+if user_input:
+    st.session_state.chat.append(("user", user_input))
+    st.session_state.chat.append(("assistant", get_answer(user_input)))
+
+for role, message in st.session_state.chat:
+    st.chat_message(role).write(message)
