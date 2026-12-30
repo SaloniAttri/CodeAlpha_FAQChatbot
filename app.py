@@ -22,3 +22,15 @@ def clean(text):
         if w.isalnum() and w not in ENGLISH_STOP_WORDS:
             result.append(stemmer.stem(w))
     return " ".join(result)
+
+questions = list(FAQS)
+vectorizer = TfidfVectorizer()
+matrix = vectorizer.fit_transform([clean(q) for q in questions])
+
+def get_answer(text):
+    user = vectorizer.transform([clean(text)])
+    scores = cosine_similarity(user, matrix)[0]
+    best = scores.argmax()
+    if scores[best] < 0.3:
+        return "Sorry, I don't know that."
+    return FAQS[questions[best]]
